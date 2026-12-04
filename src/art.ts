@@ -1,4 +1,4 @@
-import {backgroundSource,BACKGROUND_TILE} from './CanvasBackground';
+import {backgroundSource,BACKGROUND_SIZE} from './CanvasBackground';
 import { H, W } from './geometry';
 import { icons, stampDimensions, type Placement } from './types';
 // Embedded transparent SVG artwork avoids platform-specific system emoji fonts.
@@ -11,9 +11,10 @@ export async function background(ctx: CanvasRenderingContext2D) {
     await image.decode();
     ctx.fillStyle = '#080808';
     ctx.fillRect(0, 0, W, H);
-    for (let y = 0; y < H; y += BACKGROUND_TILE)
-        for (let x = 0; x < W; x += BACKGROUND_TILE)
-            ctx.drawImage(image, x, y, BACKGROUND_TILE, BACKGROUND_TILE);
+    // Match SVG's centered cover crop; the supplied image is not a seamless tile.
+    const cropHeight = BACKGROUND_SIZE * H / W;
+    ctx.drawImage(image, 0, (BACKGROUND_SIZE - cropHeight) / 2,
+        BACKGROUND_SIZE, cropHeight, 0, 0, W, H);
 }
 export async function exportArt(stamps: Placement[]) {
     const c = document.createElement('canvas');
