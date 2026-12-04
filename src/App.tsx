@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import {keepScreenAwake} from './screenWakeLock';
 import QRCode from 'qrcode';
 import {readArtwork,writeArtwork,recoveryKey} from './artworkRecovery';
 import type { RealtimeChannel } from '@supabase/supabase-js';
@@ -16,6 +17,7 @@ export default function App() {
     const [code, setCode] = useState(new URLSearchParams(location.search).get('session') || savedPairing(phone));
     const [session, setSession] = useState<Session | null>(null), [user, setUser] = useState(''), [stamps, setStamps] = useState<Stamp[]>([]), [previews, setPreviews] = useState<Record<string, Preview>>({}), [qr, setQr] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false), [online, setOnline] = useState(false), [debug, setDebug] = useState(false), [placement, setPlacement] = useState(initial), [camera, setCamera] = useState(true), [locked, setLocked] = useState(false), [trackingStatus, setTrackingStatus] = useState(''), [notice, setNotice] = useState('');
     const [undoState, setUndoState] = useState<UndoState>({ entries: [], unavailable: '' });
+    useEffect(() => { if (session) return keepScreenAwake(); }, [session?.id]);
     const recoveryPlacement=useRef(placement);recoveryPlacement.current=placement;
     const dataEpoch = useRef(0);
     const channel = useRef<RealtimeChannel | null>(null), requestId = useRef<string | null>(null), sending = useRef(false), lastStamp = useRef(0), placementDeadline = useRef(0);
