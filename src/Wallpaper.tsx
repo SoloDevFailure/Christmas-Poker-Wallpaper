@@ -1,3 +1,5 @@
+import CanvasBackground from './CanvasBackground';
+import ChristmasBorder from './ChristmasBorder';
 import Aruco from 'js-aruco2';
 import {CANVAS,W,H,SIZE,QUIET,markers} from './geometry';
 import {stampSource} from './art';
@@ -9,9 +11,9 @@ export default function Wallpaper({stamps,previews,qr}:{stamps:Stamp[];previews:
  return <svg className="wallpaper" viewBox={'0 0 '+W+' '+H} aria-label="Shared Christmas Poker wallpaper">
   <rect width={W} height={H} fill="#07130f"/>
   <svg x={CANVAS.x} y={CANVAS.y} width={CANVAS.width} height={CANVAS.height} viewBox={'0 0 '+W+' '+H} overflow="hidden" aria-label="Printable canvas">
-   <rect width={W} height={H} fill="#06281f"/>{stamps.map(s=><Artwork key={s.id} p={s}/>)}{previews.map(p=><Artwork key={p.sender} p={p} preview/>)}
+   <CanvasBackground/>{stamps.map(s=><Artwork key={s.id} p={s}/>)}{previews.map(p=><Artwork key={p.sender} p={p} preview/>)}
   </svg>
-  <g className="foreground"><rect x={CANVAS.x} y={CANVAS.y} width={CANVAS.width} height={CANVAS.height} fill="none" stroke="#947940" strokeWidth="2"/>
+  <g className="foreground"><ChristmasBorder/><rect x={CANVAS.x} y={CANVAS.y} width={CANVAS.width} height={CANVAS.height} fill="none" stroke="#947940" strokeWidth="2"/>
    <text x="510" y="37" textAnchor="middle" fill="#e6cc89" fontFamily="Georgia" fontSize="31" fontWeight="bold">CHRISTMAS POKER 2026</text>
    <text x="1380" y="36" textAnchor="middle" fill="#e6cc89" fontSize="25">Draw on the canvas!</text>
    {[{x:48,y:300,s:'♠'},{x:48,y:790,s:'♥'},{x:1872,y:300,s:'♣'},{x:1872,y:790,s:'♦'}].map(p=><text key={p.s} x={p.x} y={p.y} textAnchor="middle" fill={p.s==='♥'||p.s==='♦'?'#ec6c67':'#e6cc89'} fontSize="45">{p.s}</text>)}
